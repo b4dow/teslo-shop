@@ -2,7 +2,12 @@ import { notFound } from "next/navigation";
 import { initialData } from "@/seed/seed";
 import { titleFont } from "@/config/fonts";
 import { formatPrice } from "@/utils";
-import { QuantitySelector, SizeSelector } from "@/components";
+import {
+  ProductMobileSlideShow,
+  ProductSlideShow,
+  QuantitySelector,
+  SizeSelector,
+} from "@/components";
 
 interface Props {
   params: {
@@ -22,7 +27,19 @@ const ProductPage = ({ params }: Props) => {
     <div className="mt-5  mb-20  grid md:grid-cols-3 gap-3">
       {/* SlideShow */}
       <div className="col-span-1 md:col-span-2">
-        <h1>Hola Mundo</h1>
+        {/* Mobile SlideShow */}
+        <ProductMobileSlideShow
+          title={product.title}
+          className="block md:hidden"
+          images={product.images}
+        />
+
+        {/* Desktop SlideShow */}
+        <ProductSlideShow
+          title={product.title}
+          className="hidden md:block"
+          images={product.images}
+        />
       </div>
       {/* Detalles del producto */}
       <div className="col-span-1 px-5 ">
