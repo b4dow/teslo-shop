@@ -15,10 +15,12 @@ type ValidSizes = "XS" | "S" | "M" | "L" | "XL" | "XXL" | "XXXL";
 type ValidTypes = "shirts" | "pants" | "hoodies" | "hats";
 
 interface SeedData {
+  categories: string[];
   products: SeedProduct[];
 }
 
 export const initialData: SeedData = {
+  categories: ["Shirts", "Pants", "Hoodies", "Hats"],
   products: [
     {
       description:
@@ -700,4 +702,3 @@ export const initialData: SeedData = {
     },
   ],
 };
-

@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  postgres-db:
+    # la version de postgres
+    image: postgres:15.3
+    # levanta el contenedor de forma automatica
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      # El volumen es la memoria que se le brinda al contenedor para alojar los datos
+      # es como un disco duro que los datos del contenedor se alojar en el
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+      # Los ports permiten la comunicación entre el contenedor y nuestra PC (5432 es el puerto por defecto de PostgreSQL)
+    ports:
+      - 5432:5432
