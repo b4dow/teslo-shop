@@ -36,7 +36,6 @@ async function main() {
     });
 
     //Images
-
     const imagesData = images.map((image) => ({
       url: image,
       productId: dbProduct.id,

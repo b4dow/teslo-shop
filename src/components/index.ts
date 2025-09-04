@@ -10,6 +10,7 @@ export * from "./product/slideshow/ProductSlideShow";
 export * from "./ui/footer/Footer";
 export * from "./ui/menu-link/MenuLink";
 export * from "./ui/not-found/PageNotFound";
+export * from "./ui/pagination/Pagination";
 export * from "./ui/side-menu/SideMenu";
 export * from "./ui/title/Title";
 export * from "./ui/top-menu/TopMenu";
