@@ -12,7 +12,7 @@ import "swiper/css/thumbs";
 import "./slideshow.css";
 
 // import required modules
-import { Autoplay, FreeMode, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, FreeMode, Pagination } from "swiper/modules";
 import Image from "next/image";
 
 interface Props {

@@ -1,7 +1,7 @@
 "use server";
 
 import { Gender } from "@/generated/prisma";
-import { prisma } from "../../lib/prisma";
+import prisma from "../../lib/prisma";
 
 interface PaginationOptions {
   page?: number;
@@ -55,6 +55,7 @@ export const getPaginateProductsWithImages = async ({
       })),
     };
   } catch (error) {
+    console.log(error);
     throw new Error("Error al obtener los productos");
   }
 };

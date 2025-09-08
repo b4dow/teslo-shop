@@ -12,13 +12,14 @@ const ProductsInCart = [
 ];
 
 interface Props {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-const OrderPage = ({ params }: Props) => {
-  const { id } = params;
+const OrderPage = async ({ params }: Props) => {
+  const Params = await params;
+  const { id } = Params;
 
   // todo: verificar
   // redirect(/)

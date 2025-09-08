@@ -1,4 +1,4 @@
-export const generatePagination = (currentPage: number, totalPages) => {
+export const generatePagination = (currentPage: number, totalPages: number) => {
   // Si el numero total de paginas es 7 o menos, mostrar todas las paginas sin puntos suspensivos.
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);

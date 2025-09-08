@@ -46,8 +46,8 @@ export const ProductSlideShow = ({ images, title, className }: Props) => {
         {images.map((image) => (
           <SwiperSlide key={image}>
             <Image
-              width={1024}
-              height={800}
+              width={200}
+              height={200}
               src={`/products/${image}`}
               className="object-cover"
               alt={title}
