@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+import { Provider } from "@/components";
 import type { Metadata } from "next";
 import { inter } from "@/config/fonts";
 import "./globals.css";
@@ -13,11 +15,13 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} antialiased `}>{children}</body>
+      <body className={`${inter.className} antialiased `}>
+        <Provider>{children}</Provider>
+      </body>
     </html>
   );
 }

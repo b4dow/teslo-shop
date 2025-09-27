@@ -20,6 +20,8 @@ interface State {
   updateProductQuantity: (product: CartProduct, quantity: number) => void;
   // removeProduct
   removeProductToCart: (product: CartProduct) => void;
+  // clearProductCart
+  clearProductsCart: () => void;
 }
 
 export const useCartStore = create<State>()(
@@ -111,6 +113,11 @@ export const useCartStore = create<State>()(
 
         set({
           cart: removeProductToCart,
+        });
+      },
+      clearProductsCart: () => {
+        set({
+          cart: [],
         });
       },
     }),

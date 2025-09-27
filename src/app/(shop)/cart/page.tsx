@@ -6,8 +6,6 @@ import { OrderSummary } from "./ui/OrderSummary";
 // import { redirect } from "next/navigation";
 
 const CartPage = () => {
-  // redirect('/empty')
-
   return (
     <div className="flex  justify-center align-center mb-72 px-10  sm:px-0">
       <div className="flex flex-col  w-[1000px] ">

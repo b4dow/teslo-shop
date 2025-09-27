@@ -1,12 +1,15 @@
 "use client";
+
 import { QuantitySelector } from "@/components";
 import { useCartStore } from "@/store";
 import { formatPrice } from "@/utils";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const ProductsInCart = () => {
+  const router = useRouter();
   const [loaded, setLoaded] = useState(false);
   const updateProductQuantity = useCartStore(
     (state) => state.updateProductQuantity,
@@ -24,6 +27,10 @@ export const ProductsInCart = () => {
 
   if (!loaded) {
     return <p>Loading...</p>;
+  }
+
+  if (!productsInCart.length) {
+    return router.replace("/");
   }
   return (
     <>

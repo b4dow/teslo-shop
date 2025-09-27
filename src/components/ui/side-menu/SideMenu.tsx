@@ -1,4 +1,5 @@
 "use client";
+
 import {
   IoCloseOutline,
   IoLogInOutline,
@@ -12,10 +13,29 @@ import {
 import { MenuLink } from "../menu-link/MenuLink";
 import { useUIStore } from "@/store";
 import clsx from "clsx";
+import { useSession, signOut } from "next-auth/react";
+import { useEffect } from "react";
 
 export const SideMenu = () => {
   const isSideMenuOpen = useUIStore((state) => state.isSideMenuOpen);
   const closeMenu = useUIStore((state) => state.closeSideMenu);
+
+  const { data: session, update } = useSession();
+
+  useEffect(() => {
+    update();
+  }, []);
+
+  const logout = () => {
+    closeMenu();
+    signOut({ redirect: false });
+  };
+
+  const isAuthenticated = !!session?.user;
+
+  const isAdmin = session?.user.role == "admin";
+  const isManager = session?.user.role == "manager";
+
   return (
     <div>
       {/* Black Background */}
@@ -59,30 +79,75 @@ export const SideMenu = () => {
           />
         </div>
         {/* Menu */}
-        <MenuLink title="Perfil" endpoint="/shop">
-          <IoPersonOutline size={20} />
-        </MenuLink>
-        <MenuLink title="Ordenes" endpoint="/shop">
-          <IoTicketOutline size={20} />
-        </MenuLink>
-        <MenuLink title="Ingresar" endpoint="/shop">
-          <IoLogInOutline size={20} />
-        </MenuLink>
-        <MenuLink title="Salir" endpoint="/shop">
-          <IoLogOutOutline size={20} />
-        </MenuLink>
+
+        {isAuthenticated && (
+          <>
+            <MenuLink
+              title="Perfil"
+              endpoint="/profile"
+              onClick={() => closeMenu()}
+            >
+              <IoPersonOutline size={20} />
+            </MenuLink>
+            <MenuLink
+              title="Ordenes"
+              endpoint="/orders"
+              onClick={() => closeMenu()}
+            >
+              <IoTicketOutline size={20} />
+            </MenuLink>
+          </>
+        )}
+
+        {!isAuthenticated && (
+          <MenuLink
+            title="Ingresar"
+            endpoint="/auth/login"
+            onClick={() => closeMenu()}
+          >
+            <IoLogInOutline size={20} />
+          </MenuLink>
+        )}
+        {isAuthenticated && (
+          <button
+            className="flex w-full items-center mt-8 p-2 hover:bg-gray-100 rounded transition-all"
+            onClick={() => logout()}
+          >
+            <IoLogOutOutline size={20} />
+            <span className="ml-3 text-sm">Cerrar Sesion</span>
+          </button>
+        )}
 
         {/* Line Separator */}
+
         <div className="w-full h-px  bg-gray-200 my-10"></div>
-        <MenuLink title="Productos" endpoint="/shop">
-          <IoShirtOutline size={20} />
-        </MenuLink>
-        <MenuLink title="Ordenes" endpoint="/shop">
-          <IoTicketOutline size={20} />
-        </MenuLink>
-        <MenuLink title="Usuarios" endpoint="/shop">
-          <IoPeopleOutline size={20} />
-        </MenuLink>
+
+        {(isAdmin || isManager) && (
+          <>
+            <MenuLink
+              title="Productos"
+              endpoint="/products"
+              onClick={() => closeMenu()}
+            >
+              <IoShirtOutline size={20} />
+            </MenuLink>
+            <MenuLink
+              title="Ordenes"
+              endpoint="/orders"
+              onClick={() => closeMenu()}
+            >
+              <IoTicketOutline size={20} />
+            </MenuLink>
+          </>
+        )}
+
+        {isAdmin && (
+          <>
+            <MenuLink title="Usuarios" endpoint="/shop">
+              <IoPeopleOutline size={20} />
+            </MenuLink>
+          </>
+        )}
       </nav>
     </div>
   );
