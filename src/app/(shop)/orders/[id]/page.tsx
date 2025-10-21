@@ -1,5 +1,5 @@
 import { getOrderById } from "@/actions";
-import { Title } from "@/components";
+import { PaypalButton, PaypalStatus, Title } from "@/components";
 import { formatPrice } from "@/utils";
 import clsx from "clsx";
 import Image from "next/image";
@@ -16,8 +16,8 @@ const OrderPage = async ({ params }: Props) => {
 
   const { order } = await getOrderById(id);
 
-  const address = order!.OrderAddress;
-  const isPaid = order!.isPaid;
+  const address = order?.OrderAddress;
+  const isPaid = order?.isPaid;
 
   // todo: verificar
   // redirect(/)
@@ -28,20 +28,7 @@ const OrderPage = async ({ params }: Props) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
           {/* Carrito */}
           <div className="flex flex-col mt-5">
-            <div
-              className={clsx(
-                "flex items-center rounded-lg py-2  px-3.5 text-xs font-bold text-white mb-5",
-                {
-                  "bg-red-500": !isPaid,
-                  "bg-green-700": isPaid,
-                },
-              )}
-            >
-              <IoCardOutline size={30} />
-              <span className="mx-2 ">
-                {isPaid ? "Pagada" : "Pendiente de Pago"}
-              </span>
-            </div>
+            <PaypalStatus isPaid={order!.isPaid} />
             {/* Items */}
             {order!.OrderItem.map((item) => (
               <div
@@ -106,21 +93,11 @@ const OrderPage = async ({ params }: Props) => {
             </div>
 
             <div className="mt-5 mb-2 w-full">
-              <div
-                className={clsx(
-                  "flex items-center rounded-lg py-2  px-3.5 text-xs font-bold text-white mb-5",
-                  {
-                    "bg-red-500": !isPaid,
-                    "bg-green-700": isPaid,
-                  },
-                )}
-              >
-                <IoCardOutline size={30} />
-                {/* <span className="mx-2 ">Pendiente de Pago</span> */}
-                <span className="mx-2 ">
-                  {isPaid ? "Pagada" : " Pendiente de Pago"}
-                </span>
-              </div>
+              {isPaid ? (
+                <PaypalStatus isPaid={order!.isPaid} />
+              ) : (
+                <PaypalButton amount={order!.total} orderId={order!.id} />
+              )}
             </div>
           </div>
         </div>

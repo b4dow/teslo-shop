@@ -126,14 +126,14 @@ export const SideMenu = () => {
           <>
             <MenuLink
               title="Productos"
-              endpoint="/products"
+              endpoint="/admin/products"
               onClick={() => closeMenu()}
             >
               <IoShirtOutline size={20} />
             </MenuLink>
             <MenuLink
               title="Ordenes"
-              endpoint="/orders"
+              endpoint="/admin/orders"
               onClick={() => closeMenu()}
             >
               <IoTicketOutline size={20} />
@@ -143,7 +143,11 @@ export const SideMenu = () => {
 
         {isAdmin && (
           <>
-            <MenuLink title="Usuarios" endpoint="/shop">
+            <MenuLink
+              title="Usuarios"
+              endpoint="/admin/users"
+              onClick={() => closeMenu()}
+            >
               <IoPeopleOutline size={20} />
             </MenuLink>
           </>

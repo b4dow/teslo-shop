@@ -5,6 +5,7 @@ import clsx from "clsx";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Fragment } from "react";
 import { IoCardOutline } from "react-icons/io5";
 
 const OrdersPage = async () => {
@@ -50,7 +51,7 @@ const OrdersPage = async () => {
           </thead>
           <tbody>
             {orders!.map((order) => (
-              <>
+              <Fragment key={order.id}>
                 <tr className="bg-white border-b transition duration-300 ease-in-out hover:bg-gray-100">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     {order.id.split("-").at(0)}
@@ -83,7 +84,7 @@ const OrdersPage = async () => {
                     </Link>
                   </td>
                 </tr>
-              </>
+              </Fragment>
             ))}
           </tbody>
         </table>

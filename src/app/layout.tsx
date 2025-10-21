@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Provider } from "@/components";
+import { Providers } from "@/components";
 import type { Metadata } from "next";
 import { inter } from "@/config/fonts";
 import "./globals.css";
@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased `}>
-        <Provider>{children}</Provider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

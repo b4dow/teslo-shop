@@ -6,11 +6,7 @@ interface Props {
   stock?: number;
   onQuantitySelected: (quantity: number) => void;
 }
-export const QuantitySelector = ({
-  quantity,
-  stock,
-  onQuantitySelected,
-}: Props) => {
+export const QuantitySelector = ({ quantity, onQuantitySelected }: Props) => {
   const onQuantityChanged = (value: number) => {
     if (quantity + value < 1) return;
 
