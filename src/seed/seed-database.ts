@@ -30,13 +30,10 @@ async function main() {
 
   const categoriesDB = await prisma.category.findMany();
 
-  const categoriesMap = categoriesDB.reduce(
-    (map, category) => {
-      map[category.name.toLowerCase()] = category.id;
-      return map;
-    },
-    {} as Record<string, string>,
-  );
+  const categoriesMap = categoriesDB.reduce((map, category) => {
+    map[category.name.toLowerCase()] = category.id;
+    return map;
+  }, {} as Record<string, string>);
 
   // Productos
   products.forEach(async (product) => {

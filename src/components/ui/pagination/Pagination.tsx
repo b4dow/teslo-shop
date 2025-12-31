@@ -61,7 +61,7 @@ export const Pagination = ({ totalPages }: Props) => {
                   {
                     "bg-blue-500 shadow-sm text-white hover:bg-blue-400":
                       page === currentPage,
-                  },
+                  }
                 )}
                 href={createPageUrl(page)}
               >

@@ -1,6 +1,6 @@
 "use client";
 
-import { QuantitySelector } from "@/components";
+import { ProductImage, QuantitySelector } from "@/components";
 import { useCartStore } from "@/store";
 import { formatPrice } from "@/utils";
 import Image from "next/image";
@@ -12,13 +12,13 @@ export const ProductsInCart = () => {
   const router = useRouter();
   const [loaded, setLoaded] = useState(false);
   const updateProductQuantity = useCartStore(
-    (state) => state.updateProductQuantity,
+    (state) => state.updateProductQuantity
   );
 
   const productsInCart = useCartStore((state) => state.cart);
 
   const removeProductToCart = useCartStore(
-    (state) => state.removeProductToCart,
+    (state) => state.removeProductToCart
   );
 
   useEffect(() => {
@@ -36,13 +36,12 @@ export const ProductsInCart = () => {
     <>
       {productsInCart.map((product) => (
         <div key={`${product.slug}-${product.size}`} className="flex mb-5">
-          <Image
-            src={`/products/${product.images}`}
+          <ProductImage
+            src={product.images}
             width={100}
             height={100}
             alt={product.title}
             className="mr-5 "
-            unoptimized
           />
           <div>
             <Link

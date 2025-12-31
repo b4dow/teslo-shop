@@ -12,6 +12,11 @@ export interface Product {
   gender: Gender;
 }
 
+export interface ProductImage {
+  id: number;
+  url: string;
+}
+
 export interface CartProduct {
   id: string;
   slug: string;

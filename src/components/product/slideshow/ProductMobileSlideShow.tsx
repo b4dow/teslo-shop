@@ -14,6 +14,7 @@ import "./slideshow.css";
 // import required modules
 import { Autoplay, FreeMode, Pagination } from "swiper/modules";
 import Image from "next/image";
+import { ProductImage } from "../product-image/ProductImage";
 
 interface Props {
   images: string[];
@@ -36,13 +37,12 @@ export const ProductMobileSlideShow = ({ images, title, className }: Props) => {
       >
         {images.map((image) => (
           <SwiperSlide key={image}>
-            <Image
+            <ProductImage
               width={600}
               height={500}
-              src={`/products/${image}`}
+              src={image}
               className="object-cover"
               alt={title}
-              unoptimized
             />
           </SwiperSlide>
         ))}

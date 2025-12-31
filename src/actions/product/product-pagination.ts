@@ -21,6 +21,9 @@ export const getPaginateProductsWithImages = async ({
   try {
     // 1. Obtener los productos
     const products = await prisma.product.findMany({
+      orderBy: {
+        title: "desc",
+      },
       take: take,
       skip: (page - 1) * take,
 
@@ -32,6 +35,7 @@ export const getPaginateProductsWithImages = async ({
           },
         },
       },
+
       where: {
         gender: gender as Gender,
       },

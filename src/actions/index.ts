@@ -5,6 +5,10 @@ export * from "./address/delete-user-address";
 export * from "./product/product-pagination";
 export * from "./product/get-product-by-slug";
 export * from "./product/get-stock-by-slug";
+export * from "./product/create-update-product";
+export * from "./product/delete-product-image";
+
+export * from "./category/get-categories";
 
 export * from "./auth/login";
 export * from "./auth/register";
